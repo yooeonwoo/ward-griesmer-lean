@@ -36,7 +36,7 @@ The source uses a shared counter for lemmas and theorems. Its labels `prop:forma
 
 ## Verification
 
-The project pins Lean and Mathlib v4.35.0-rc2. The challenge contains four intentional specification holes. All four solution declarations are imported independently from the proof library. The comparator checks all seven shared definitions and allows only `propext`, `Quot.sound`, and `Classical.choice`. The local commands, their output, and their exit statuses are recorded in [.lake/verification.txt](.lake/verification.txt).
+The project pins Lean and Mathlib v4.35.0-rc2. The challenge contains the seven shared definitions and four theorems with intentional `sorry` placeholders. All four solution declarations are imported independently from the proof library. The comparator selects the four theorem names (`definition_names: []`), checks that all definitions reachable from those statements match between `Challenge` and `Solution`, and allows only `propext`, `Quot.sound`, and `Classical.choice`. The local commands, their output, and their exit statuses are recorded in [.lake/verification.txt](.lake/verification.txt).
 
 ## References
 
