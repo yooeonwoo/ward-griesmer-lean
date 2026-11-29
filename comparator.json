@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WardGriesmer.ward_conjecture",
+    "WardGriesmer.griesmer_bound",
+    "WardGriesmer.shortening_divisibility_criterion",
+    "WardGriesmer.formal_polynomial_vanishing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

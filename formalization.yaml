@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Ward's conjecture on Griesmer codes"
+  description: >-
+    Original Lean proofs of the Griesmer bound, formal polynomial vanishing, the
+    shortening divisibility criterion, and Ward's conjecture over every finite field.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["cs.IT"]
+  msc2020: ["94B05", "11T71", "11S05"]
+sources:
+  - title: "A proof of Ward's conjecture on Griesmer codes"
+    authors: ["Haihua Deng", "Weiye Zhang"]
+    id: "arxiv:2610.29275"
+    type: "paper"
+    location: "Sections 1–4, https://arxiv.org/abs/2610.29275"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    The four compared theorems include the full parameter range in Theorem 1.1,
+    the classical bound, Theorem 3.5 and Proposition 3.4. The endpoint and constant
+    weight arguments supporting the dimension induction and the necessary direction of
+    Ward's Witt-vector criterion (Theorem 3.2) are also formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "WardGriesmer.ward_conjecture"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "WardGriesmer.griesmer_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "WardGriesmer.shortening_divisibility_criterion"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "WardGriesmer.formal_polynomial_vanishing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Original Lean 4 proofs written and checked locally with Mathlib."
+      tool_setup: "Lean and Mathlib v4.35.0-rc2, Lake, leanchecker and the Palomar comparator."
+fidelity:
+  divergences: >-
+    A shortening is embedded in the original coordinate space when discussing
+    weights. For the Griesmer equality the proof punctures the positions that
+    vanish identically. Proposition 3.4 is proved using projective incidence counts
+    and affine-subspace product identities in characteristic p. Theorem 3.5 is
+    obtained by restricting to a generic line and counting distinct roots.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The local verification transcript records mechanical checks."
+alignment:
+  namespace: "WardGriesmer"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "WardGriesmer.ward_conjecture"
+      module: "Solution"
+      status: "proved"
+    - source: "Introduction, classical Griesmer bound"
+      lean: "WardGriesmer.griesmer_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3.5 (thm:shortening)"
+      lean: "WardGriesmer.shortening_divisibility_criterion"
+      module: "Solution"
+      status: "proved"
+    - source: "Proposition 3.4 (prop:formal)"
+      lean: "WardGriesmer.formal_polynomial_vanishing"
+      module: "Solution"
+      status: "proved"
